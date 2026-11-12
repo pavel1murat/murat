@@ -10,7 +10,7 @@
 #include "TPad.h"
 #include "TArc.h"
 
-#include "murat/gui/TComboHitData.hh"
+#include "murat/gui/TComboHitEvd.hh"
 
 #include "Stntuple/gui/TStnVisNode.hh"
 
@@ -74,7 +74,7 @@ public:
 
   int NHits() { return fListOfHits->GetEntriesFast(); }
 
-  TComboHitData* Hit(int I) { return (TComboHitData*) fListOfHits->UncheckedAt(I); } 
+  murat::TComboHitEvd* Hit(int I) { return (murat::TComboHitEvd*) fListOfHits->UncheckedAt(I); } 
 
   void  SetHitData(HitData_t* Data) { fHitData = Data; }
 //-----------------------------------------------------------------------------

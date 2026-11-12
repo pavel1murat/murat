@@ -3,7 +3,7 @@
 ///////////////////////////////////////////////////////////////////////////////
 
 #include "murat/gui/TEvdManager.hh"
-#include "murat/gui/TComboHitData.hh"
+#include "murat/gui/TComboHitEvd.hh"
 #include "murat/gui/TComboHitVisNode.hh"
 #include "murat/gui/combo_hits.hh"
 #include "TH2.h"
@@ -112,7 +112,7 @@ void combo_hits::Loop(int Flag, float EMin, float TMin, float TMax) {
 
     float t = time-drtime-prtime;
     
-    TComboHitData* hit = new TComboHitData(x,y,z,t,edep,pdg,p);
+    murat::TComboHitEvd* hit = new murat::TComboHitEvd(x,y,z,t,edep,pdg,p);
     
     hit->fPln  = pln;
     hit->fPnl  = pnl;
@@ -233,7 +233,7 @@ void combo_hits::PlotXY(int Station, float TMin, float TMax) {
       StationData_t* sd = &fHitData->fStation[ist];
       int n = sd->GetNHits();
       for (int i=0; i<n; i++) {
-	TComboHitData* hit = sd->GetHit(i);
+	murat::TComboHitEvd* hit = sd->GetHit(i);
 
 	if ((hit->fT >= TMin) and (hit->fT < TMax)) {
 	  hit->fXYMarker.Draw();
@@ -253,9 +253,9 @@ void combo_hits::PlotTime(int Station) {
       StationData_t* sd = &fHitData->fStation[ist];
       int n = sd->GetNHits();
       for (int i=0; i<n; i++) {
-	TComboHitData* hit = sd->GetHit(i);
+	murat::TComboHitEvd* hit = sd->GetHit(i);
 	h1->Fill(hit->fT);
-	hit->Draw();
+	hit->fTZMarker.Draw();
       }
     }
   }
@@ -277,7 +277,7 @@ void combo_hits::PlotTZ(float TMin, float TMax) {
     StationData_t* sd = &fHitData->fStation[ist];
     int nh = sd->GetNHits();
     for (int i=0; i<nh; i++) {
-      TComboHitData* hit = sd->GetHit(i);
+      murat::TComboHitEvd* hit = sd->GetHit(i);
       if ((hit->fT >= TMin) and (hit->fT < TMax)) {
 	hit->fTZMarker.Draw();
       }

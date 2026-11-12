@@ -295,7 +295,7 @@ int TCrvTcAnaModule::BookHistograms(Hist_t* Hist, TFolder* Folder) {
 //-----------------------------------------------------------------------------
 // CRVP histograms
 //-----------------------------------------------------------------------------
-  int book_crvp_histset[10];
+  int book_crvp_histset[kNCrvpHistSets];
 
   for (int i=0; i<kNCrvpHistSets; i++) { book_crvp_histset[i] = 0; }
 
@@ -316,7 +316,7 @@ int TCrvTcAnaModule::BookHistograms(Hist_t* Hist, TFolder* Folder) {
 //-----------------------------------------------------------------------------
 // CRVS histograms - by sector
 //-----------------------------------------------------------------------------
-  int book_crvs_histset[10];
+  int book_crvs_histset[kNCrvsHistSets];
 
   for (int i=0; i<kNCrvsHistSets; i++) { book_crvs_histset[i] = 0; }
 

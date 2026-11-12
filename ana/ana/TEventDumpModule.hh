@@ -14,10 +14,12 @@
 #include "Stntuple/obj/TStrawHitBlock.hh"
 #include "Stntuple/obj/TComboHitBlock.hh"
 
+#include "Stntuple/obj/TCaloDigiBlock.hh"
 #include "Stntuple/obj/TCaloHitBlock.hh"
 #include "Stntuple/obj/TCaloRecoDigiBlock.hh"
 #include "Stntuple/obj/TStnClusterBlock.hh"
 
+#include "Stntuple/obj/TCrvDigiBlock.hh"
 #include "Stntuple/obj/TCrvClusterBlock.hh"
 #include "Stntuple/obj/TCrvPulseBlock.hh"
 

@@ -441,7 +441,7 @@ int View3D::ReadTrajectories(const char* DirName) {
     int nel = afn->GetEntries();
     TObjString* ss = (TObjString*) (*afn)[nel-1];
 
-    TEvdTrajectory* trj = new TEvdTrajectory(ss->String().Data(),npt,x,y,z);
+    TEvdTrajectory* trj = new TEvdTrajectory(ss->String().Data(),nullptr,npt,x,y,z);
     
     trj->SetLineColor(kRed+1);
 

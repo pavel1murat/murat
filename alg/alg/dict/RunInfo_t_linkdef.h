@@ -7,5 +7,5 @@
 #pragma link C++  nestedclasses;
 #pragma link C++  nestedtypedefs;
 #
-#pragma link C++  class  Runinfo_t;
+#pragma link C++  class  murat::RunInfo_t;
 #endif

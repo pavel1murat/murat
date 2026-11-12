@@ -78,4 +78,24 @@ public:
 };
 
 }
+
+//-----------------------------------------------------------------------------
+// containers of hits by station, used by combo_hits and TComboHitVisNode
+//-----------------------------------------------------------------------------
+struct StationData_t {
+public:
+  TObjArray fHits;
+
+  StationData_t() { fHits.SetOwner(1); }
+
+  murat::TComboHitEvd* GetHit  (int I) { return (murat::TComboHitEvd*) fHits.UncheckedAt(I); }
+  int                  GetNHits()      { return fHits.GetEntriesFast(); }
+};
+
+struct HitData_t {
+  StationData_t   fStation[18];
+
+  HitData_t() { }
+};
+
 #endif

@@ -11,7 +11,7 @@
 
 #include "TGraph.h"
 
-#include "murat/gui/TComboHitData.hh"
+#include "murat/gui/TComboHitEvd.hh"
 #include "murat/gui/TComboHitVisNode.hh"
 //-----------------------------------------------------------------------------
 class combo_hits : public TNamed {

@@ -76,7 +76,7 @@ int TComboHitVisNode::InitEvent() {
     int nhits = fHitData->fStation[is].GetNHits();
     for (int i=0; i<nhits; i++) {
       //      hit         = &(*fComboHitColl)->at(ihit);
-      TComboHitData* hit = fHitData->fStation[is].GetHit(i);
+      TComboHitEvd* hit = fHitData->fStation[is].GetHit(i);
       fListOfHits->Add(hit);
     }
   }
@@ -97,12 +97,12 @@ void TComboHitVisNode::PaintTZ(Option_t* Option) {
 
   int nhits = fListOfHits->GetEntries();
   for (int i=0; i<nhits; i++) {
-    TComboHitData* hit = (TComboHitData*) fListOfHits->At(i);
+    TComboHitEvd* hit = (TComboHitEvd*) fListOfHits->At(i);
 
     // float time  = hit->Time();
 
     //    if ((time >= tmin) && (time <= tmax)) {
-    hit->Paint(Option);
+    hit->fTZMarker.Paint(Option);
     // }
   }
 
@@ -121,7 +121,7 @@ Int_t TComboHitVisNode::DistancetoPrimitiveTZ(Int_t px, Int_t py) {
 
   int nhits = fListOfHits->GetEntries();
   for (int i=0; i<nhits; i++) {
-    TComboHitData* hit = (TComboHitData*) fListOfHits->At(i);
+    TComboHitEvd* hit = (TComboHitEvd*) fListOfHits->At(i);
     x1  = gPad->XtoAbsPixel(hit->Z());
     y1  = gPad->YtoAbsPixel(hit->T());
     dx1 = px-x1;

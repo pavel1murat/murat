@@ -31,7 +31,7 @@ def local_build():
                       'mu2e_CosmicRayShieldGeom',
                       'mu2e_ConfigTools',
                       'CLHEP',
-                      'fhiclcpp', 'cetlib'
+                      'MF_MessageLogger', 'fhiclcpp', 'cetlib'
                   ];
 
     libs          = stntuple_libs + [ rootlibs ];

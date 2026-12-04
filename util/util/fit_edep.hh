@@ -3,6 +3,7 @@
 
 #include "TH1F.h"
 #include "TH1D.h"
+#include "TMatrixDSym.h"
 
 //-----------------------------------------------------------------------------
 class fit_edep {
@@ -23,6 +24,7 @@ public:
     double       e[kNPar];
     double       chi2d{-1.};
     int          ndf  {-1 };
+    TMatrixDSym  cov{4};
     std::string  msg;
   };
 
@@ -34,15 +36,25 @@ public:
   TH1D*        h_edep[216];
   TF1*         f_fit;
 
+  TH1F*        h_edep_all;
+  TH1F*        h_edep_sin_phi[3];
+  TH1F*        h_edep_vs_panel;
+  TH1F*        h_chi2d_vs_panel;
+
+  std::string  fHistFileName;
+
+  fit_result_t fOne;
+
   fit_edep(int RunNumber = -1) { fRunNumber = RunNumber;};
 
-  void fit_histogram(TH1* Hist, const char* FitOpt, double XMin, double XMax, fit_result_t* Fr);
-  int  fit_edep_vs_panel_stn_file(int IMin, int IMax, const char* FileName);
-  int  fit_edep_vs_time_art_file (int IMin, int IMax, const char* FileName);
+  void fit_histogram(TH1* Hist, const char* FitOpt, double XMin, double XMax, fit_result_t* Fr = nullptr);
+  int  fit_edep_vs_panel_stn_file(int IMin, int IMax, double XMin = 0.0003, double XMax = 0.0025);
+  int  fit_edep_vs_panel_art_file(int IMin, int IMax, double XMin = 0.0003, double XMax = 0.0025);
 
   void plot_summary_histograms();
 
-  static double fit_fun1(double* X, double* P);
+  void set_hist_file_name(const char* Fn) { fHistFileName = Fn; }
+
   static double fit_fun2(double* X, double* P);
 };
 

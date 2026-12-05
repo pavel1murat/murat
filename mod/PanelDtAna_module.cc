@@ -292,27 +292,29 @@ void PanelDtAna::analyze(const art::Event& event) {
   }
 
   for (const auto& tc : timeClusters) {
-    std::array<int, nPlanes> nhPlane{};
+    
+    std::array<int   , nPlanes> nhPlane  {};
     std::array<double, nPlanes> timePlane{};
-    std::array<int, nPanels> nhPanel{};
+    std::array<int   , nPanels> nhPanel  {};
     std::array<double, nPanels> timePanel{};
     std::array<double, nPanels> edepPanel{};
     int goodHits = 0;
 
     for (const auto hitIndex : tc._strawHitIdxs) {
-      if (hitIndex >= comboHits.size()) continue;
       const auto& hit = comboHits[hitIndex];
-      const auto sid = hit.strawId();
+      const auto sid  = hit.strawId();
       const int plane = sid.plane();
       const int panel = sid.panel();
-      if (plane < 0 || plane >= nPlanes || panel < 0 || panel >= 6) continue;
+
       const int panelIndex = plane * 6 + panel;
-      if (panelIndex >= nPanels) continue;
+
       ++nhPlane[plane];
       timePlane[plane] += hit.correctedTime();
+      
       ++nhPanel[panelIndex];
       timePanel[panelIndex] += hit.correctedTime();
       edepPanel[panelIndex] += hit.energyDep();
+      
       if (hit.energyDep() > 0.0005f) ++goodHits;
     }
 
@@ -322,6 +324,7 @@ void PanelDtAna::analyze(const art::Event& event) {
       maxNhPlane = std::max(maxNhPlane, nhPlane[i]);
       if (nhPlane[i] > 1) timePlane[i] /= nhPlane[i];
     }
+    
     for (int i = 0; i < nPanels; ++i) {
       if (nhPanel[i] > 0) ++nPanelsWithHits;
       maxNhPanel = std::max(maxNhPanel, nhPanel[i]);
@@ -340,12 +343,14 @@ void PanelDtAna::analyze(const art::Event& event) {
       h.npanels->Fill(nPanelsWithHits);
       h.maxNhPlane->Fill(maxNhPlane);
       h.maxNhPanel->Fill(maxNhPanel);
+      
       for (int p2 = 1; p2 < nPlanes; ++p2) {
         if (nhPlane[p2] < 2) continue;
         for (int p1 = 0; p1 < p2; ++p1) {
           if (nhPlane[p1] >= 2) h.dtPlane[p2][p1]->Fill(timePlane[p2] - timePlane[p1]);
         }
       }
+      
       for (int panelIndex = 0; panelIndex < nPanels; ++panelIndex) {
         if (nhPanel[panelIndex] < 2) continue;
         h.edepVsPanel->Fill(panelIndex, edepPanel[panelIndex]);
@@ -353,8 +358,12 @@ void PanelDtAna::analyze(const art::Event& event) {
         if (nPanelsWithHits > 10) h.dtVsPanel->Fill(panelIndex, timePanel[panelIndex] - tc.t0().t0());
       }
     };
+    
     fillTc(_hist.tc[0]);
-    if (tc._strawHitIdxs.size() >= 8 && goodHits >= 2) fillTc(_hist.tc[1]);
+    
+    if (tc._strawHitIdxs.size() >= 8 && goodHits >= 2) {
+      fillTc(_hist.tc[1]);
+    }
   }
 }
 

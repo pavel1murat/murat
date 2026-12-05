@@ -985,7 +985,7 @@ int TDetTimeAnaModule::Event(int IEntry) {
   //  TLorentzVector        mom;
 
   fTcBlock->GetEntry(IEntry);
-  // don't need for the moment
+  // don't need combohits for the moment
   // fChBlock->GetEntry(IEntry);
   
   fCrvpBlock->GetEntry(IEntry);
